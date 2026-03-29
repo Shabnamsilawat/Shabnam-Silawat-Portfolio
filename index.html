@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UI/UX Case Study – Agri-Tech Investor Landing Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #000000;
+  --card: #252525;
+  --pink: #B6F500;
+  --pink-glow: rgba(185, 255, 205, 0.22);
+  --pink-metallic:rgb(124, 152, 72);
+  --white: #ffffff;
+  --muted: #e8e2e2;
+  --divider: #2a2a2a;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 100px 36px 56px;
+}
+.eyebrow {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #D2FF72;
+  margin-bottom: 20px;
+}
+header h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 62px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+header h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--pink);
+  margin-bottom: 22px;
+  line-height: 1.4;
+}
+header p {
+  font-size: 20px;
+  color: var(--muted);
+  max-width: 660px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* SECTIONS */
+section { padding: 80px 0; }
+section + section { border-top: 1px solid var(--divider); }
+
+.section-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #DCFFB7;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--pink);
+  margin-bottom: 40px;
+  line-height: 1.2;
+}
+
+/* CARD BASE */
+.card {
+  background: var(--card);
+  border: 1px solid #3a3a3a;
+  border-radius: 20px;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.3s ease;
+}
+.card:hover {
+  box-shadow: 0 0 48px var(--pink-glow), 0 0 0 1.5px var(--pink-metallic);
+  border-color: var(--pink-metallic);
+  transform: translateY(-3px);
+}
+
+/* IMAGE BLOCK */
+.img-pre-overview {
+  padding: 0 36px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.img-block {
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #2e2e2e;
+}
+
+.img-block img {
+  width: 100%;
+  height: auto;
+  max-height: 500px; /* 👈 ADD THIS */
+  object-fit: contain;
+  display: block;
+}
+.img-caption {
+  text-align: center;
+  font-size: 16px;
+  color: #d4f48e;
+  margin-top: 14px;
+  font-style: italic;
+}
+
+/* OVERVIEW */
+.overview-card {
+  padding: 40px 44px;
+  max-width: 900px;
+  margin: 0 auto 24px;
+}
+.overview-card > p {
+  font-size: 20px;
+  color: #cccccc;
+  margin-bottom: 32px;
+  line-height: 1.8;
+}
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--divider);
+}
+.meta-label {
+  font-size: 12px;
+  color: #D2FF72;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.meta-value {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  color: var(--white);
+  font-weight: 500;
+}
+.goal-label {
+  font-size: 12px;
+  color: #D2FF72;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+.goal-text { font-size: 19px; color: #cccccc; line-height: 1.75; }
+
+/* NOTICE */
+.notice-card {
+  padding: 28px 36px;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.notice-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.notice-card h4 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--pink);
+  margin-bottom: 8px;
+}
+.notice-card p { font-size: 18px; color: var(--muted); line-height: 1.7; }
+
+/* PROBLEM LIST */
+.problem-list { max-width: 900px; margin: 0 auto; list-style: none; }
+.problem-list li {
+  padding: 24px 30px;
+  margin-bottom: 14px;
+  font-size: 19px;
+  color: #cccccc;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  line-height: 1.7;
+}
+.bullet-dot {
+  width: 11px;
+  height: 11px;
+  background: var(--pink);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 9px;
+}
+
+/* 2-COL GRID */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.grid-card { padding: 28px 30px; }
+.grid-card h4 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.grid-card p { font-size: 18px; color: #aaaaaa; line-height: 1.7; }
+.grid-card ul { list-style: none; }
+.grid-card ul li { font-size: 18px; color: #aaaaaa; padding: 4px 0; line-height: 1.65; }
+.grid-card ul li::before { content: "– "; color: var(--pink); }
+
+/* TARGET USERS */
+.users-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.user-card { padding: 30px 34px; }
+.user-badge {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 16px;
+}
+.user-card ul { list-style: none; }
+.user-card ul li { font-size: 20px; color: #cccccc; padding: 5px 0; }
+.user-card ul li::before { content: "– "; color: var(--pink); }
+
+/* PERSONA */
+.persona-card { padding: 38px 44px; max-width: 900px; margin: 0 auto; }
+.persona-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--divider);
+}
+.persona-avatar {
+  width: 62px;
+  height: 62px;
+  background: var(--pink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: rgb(0, 0, 0);
+  flex-shrink: 0;
+}
+.persona-name { font-family: 'Poppins', sans-serif; font-size: 23px; font-weight: 600; color: var(--white); margin-bottom: 5px; }
+.persona-role { font-size: 17px; color: var(--muted); }
+.persona-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.persona-col h5 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pink);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+.persona-col ul { list-style: none; }
+.persona-col ul li { font-size: 18px; color: #aaaaaa; padding: 4px 0; line-height: 1.6; }
+.persona-col ul li::before { content: "· "; color: var(--pink); }
+
+/* RESEARCH */
+.research-list { list-style: none; max-width: 900px; margin: 0 auto; }
+.research-list li {
+  padding: 24px 30px;
+  margin-bottom: 14px;
+  font-size: 19px;
+  color: #cccccc;
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  line-height: 1.7;
+}
+.research-num {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pink);
+  flex-shrink: 0;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+/* VISUAL DESIGN */
+.vd-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 18px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.color-card, .typo-card { padding: 30px 34px; }
+.vd-sub {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+.color-swatch { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.swatch { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.06); }
+.swatch-name { font-size: 17px; color: var(--white); font-family: 'Poppins', sans-serif; font-weight: 500; }
+.swatch-hex { font-size: 13px; color: var(--muted); }
+.typo-big { font-family: 'Poppins', sans-serif; font-size: 40px; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 6px; }
+.typo-medium { font-family: 'Poppins', sans-serif; font-size: 25px; font-weight: 500; color: #cccccc; margin-bottom: 6px; }
+.typo-body-s { font-size: 18px; color: #888; line-height: 1.7; margin-bottom: 6px; }
+.typo-meta { font-size: 13px; color: #555; margin-bottom: 24px; }
+
+/* SCREENS BREAKDOWN — TEXT ONLY */
+/* spacing after screen breakdown */
+.full-image-section {
+  margin-top: 80px;   /* 👈 creates breathing space */
+  margin-bottom: 80px;
+}
+
+/* wrapper */
+.big-image-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  
+  overflow: hidden;
+  padding: 16px;
+ 
+}
+
+/* image */
+.big-image-wrapper img {
+  width: 100%;
+  height: auto;
+  max-height: 800px;   /* 👈 CONTROL HUGE IMAGE */
+  object-fit: contain;
+  display: block;
+  border-radius: 16px;
+}
+.screen-text-card {
+  padding: 34px 38px;
+  max-width: 900px;
+  margin: 0 auto 20px;
+}
+.screen-tag {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 10px;
+}
+.screen-text-card h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 26px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--divider);
+}
+.screen-rows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.screen-row-item h5 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color:#ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+.screen-row-item p { font-size: 17px; color: #aaaaaa; line-height: 1.7; }
+
+/* UX PRINCIPLES */
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.principle-card { padding: 32px 28px; text-align: center; }
+.principle-icon { font-size: 34px; margin-bottom: 16px; display: block; }
+.principle-card h4 { font-family: 'Poppins', sans-serif; font-size: 23px; font-weight: 600; color: var(--pink); margin-bottom: 12px; }
+.principle-card p { font-size: 17px; color: #888; line-height: 1.7; }
+
+/* CHALLENGES */
+.challenge-list { max-width: 900px; margin: 0 auto; }
+.challenge-item { padding: 28px 34px; margin-bottom: 16px; display: flex; gap: 26px; align-items: flex-start; }
+.challenge-num { font-family: 'Poppins', sans-serif; font-size: 32px; font-weight: 700; color:#d4f48e; line-height: 1; flex-shrink: 0; width: 44px; margin-top: 4px; }
+.challenge-body h4 { font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 600; color: var(--white); margin-bottom: 10px; }
+.challenge-body p { font-size: 18px; color: var(--muted); line-height: 1.7; }
+
+/* OUTCOME */
+.outcome-card { padding: 38px 44px; max-width: 900px; margin: 0 auto; }
+.outcome-item { display: flex; align-items: flex-start; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--divider); }
+.outcome-item:last-child { border-bottom: none; }
+.outcome-tick { color: var(--pink); font-size: 23px; flex-shrink: 0; margin-top: 1px; font-weight: 700; }
+.outcome-item p { font-size: 20px; color: #cccccc; line-height: 1.7; }
+
+/* CONCLUSION */
+.conclusion-card { padding: 56px 60px; max-width: 900px; margin: 0 auto; text-align: center; }
+.conclusion-card blockquote { font-family: 'Poppins', sans-serif; font-size: 32px; font-weight: 600; color: var(--white); line-height: 1.45; margin-bottom: 26px; border: none; }
+.conclusion-card blockquote span { color: var(--pink); }
+.conclusion-card p { font-size: 20px; color: var(--muted); line-height: 1.8; max-width: 680px; margin: 0 auto; }
+
+/* FOOTER */
+footer { text-align: center; padding: 52px 24px; border-top: 1px solid var(--divider); font-size: 16px; color: #444; }
+
+/* FADE-UP */
+.fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 860px) {
+  header h1 { font-size: 40px; }
+  header h2 { font-size: 22px; }
+  .section-title { font-size: 30px; }
+  .meta-grid { grid-template-columns: repeat(2, 1fr); }
+  .cards-grid, .users-grid, .vd-grid, .principles-grid { grid-template-columns: 1fr; }
+  .persona-grid { grid-template-columns: 1fr 1fr; }
+  .screen-rows { grid-template-columns: 1fr; gap: 16px; }
+  .conclusion-card { padding: 36px 28px; }
+  .conclusion-card blockquote { font-size: 24px; }
+  section { padding: 52px 0; }
+}
+@media (max-width: 540px) {
+  header h1 { font-size: 32px; }
+  header { padding: 64px 20px 40px; }
+  .container { padding: 0 20px; }
+  .img-pre-overview { padding: 0 20px 52px; }
+  .persona-grid { grid-template-columns: 1fr; }
+  .overview-card { padding: 26px 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="fade-up">
+  <div class="eyebrow">Case Study</div>
+  <h1>UI/UX Case Study</h1>
+  <h2>Investor-Focused Landing Page for an Agri-Tech Startup</h2>
+  <p>Designing a clean, modern, and high-impact landing page that effectively communicates the company's vision, problem, and solution to potential investors and stakeholders.</p>
+</header>
+
+<!-- IMAGE BEFORE PROJECT OVERVIEW -->
+<div class="img-pre-overview fade-up">
+  <div class="img-block">
+    <img src="./Growlen/laptop_mockup.png" alt="Project Hero Mockup"/>
+  </div>
+  <p class="img-caption">Fig. 1 — Final design preview of the investor-focused landing page</p>
+</div>
+
+<div class="container">
+
+  <!-- 01 PROJECT OVERVIEW -->
+  <section class="fade-up">
+    <div class="section-label">01</div>
+    <div class="section-title">Project Overview</div>
+
+    <div class="card overview-card">
+      <p>This project involved designing a high-converting landing page for an agri-tech startup aimed at investors. The goal was to communicate vision, problem, and solution clearly — helping potential investors evaluate the opportunity from their very first scroll.</p>
+      <div class="meta-grid">
+        <div>
+          <div class="meta-label">Project Type</div>
+          <div class="meta-value">Investor Landing Page</div>
+        </div>
+        <div>
+          <div class="meta-label">Industry</div>
+          <div class="meta-value">Agri-Tech</div>
+        </div>
+        <div>
+          <div class="meta-label">Role</div>
+          <div class="meta-value">UI/UX Designer</div>
+        </div>
+        <div>
+          <div class="meta-label">Platform</div>
+          <div class="meta-value">Responsive Web</div>
+        </div>
+      </div>
+      <div class="goal-label">Goal</div>
+      <div class="goal-text">To design a clean, modern, and high-impact landing page that effectively communicates the company's vision, problem, and solution to potential investors and stakeholders.</div>
+    </div>
+
+    <div class="card notice-card" style="margin-top:18px;">
+      <div class="notice-icon">🔒</div>
+      <div>
+        <h4>Confidentiality Note</h4>
+        <p>This project was completed for a real client in the agri-tech industry. To respect privacy and confidentiality, the client name and sensitive business details have been omitted.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 PROBLEM STATEMENT -->
+  <section class="fade-up">
+    <div class="section-label">02</div>
+    <div class="section-title">Problem Statement</div>
+    <ul class="problem-list">
+      <li class="card"><span class="bullet-dot"></span>Coffee plantations face critical labour shortages that disrupt daily operations and harvesting cycles entirely.</li>
+      <li class="card"><span class="bullet-dot"></span>Increasing operational costs make it extremely difficult to maintain profitability at any meaningful scale.</li>
+      <li class="card"><span class="bullet-dot"></span>Inconsistent manual processes introduce variability that directly reduces overall yield quality and quantity.</li>
+      <li class="card"><span class="bullet-dot"></span>Reduced yield and compromised plant health further compound existing financial and operational pressures.</li>
+    </ul>
+  </section>
+
+  <!-- 03 DESIGN OBJECTIVES -->
+  <section class="fade-up">
+    <div class="section-label">03</div>
+    <div class="section-title">Design Objectives</div>
+    <div class="cards-grid">
+      <div class="card grid-card">
+        <h4>⚡ Communicate Fast</h4>
+        <p>Communicate core value within 5–10 seconds of landing on the page without requiring the user to scroll at all.</p>
+      </div>
+      <div class="card grid-card">
+        <h4>🎯 Clarity Over Complexity</h4>
+        <p>Maintain ruthless clarity across all sections — never sacrifice comprehension for visual flair or decoration.</p>
+      </div>
+      <div class="card grid-card">
+        <h4>🤝 Build Trust</h4>
+        <p>Build credibility through structured, refined design that signals professionalism from the very first viewport.</p>
+      </div>
+      <div class="card grid-card">
+        <h4>📱 Mobile-First</h4>
+        <p>Ensure mobile-first readability without sacrificing the quality or integrity of the desktop experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 TARGET USERS -->
+  <section class="fade-up">
+    <div class="section-label">04</div>
+    <div class="section-title">Target Users</div>
+    <div class="users-grid">
+      <div class="card user-card">
+        <div class="user-badge">Primary Users</div>
+        <ul>
+          <li>Investors</li>
+          <li>Business stakeholders</li>
+        </ul>
+      </div>
+      <div class="card user-card">
+        <div class="user-badge">Secondary Users</div>
+        <ul>
+          <li>Plantation owners</li>
+          <li>Agri-tech partners</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 USER PERSONA -->
+  <section class="fade-up">
+    <div class="section-label">05</div>
+    <div class="section-title">User Persona</div>
+    <div class="card persona-card">
+      <div class="persona-header">
+        <div class="persona-avatar">RM</div>
+        <div>
+          <div class="persona-name">Raj Mehta, 38</div>
+          <div class="persona-role">Angel Investor</div>
+        </div>
+      </div>
+      <div class="persona-grid">
+        <div class="persona-col">
+          <h5>Goals</h5>
+          <ul>
+            <li>Understand the business quickly</li>
+            <li>Evaluate scalability</li>
+          </ul>
+        </div>
+        <div class="persona-col">
+          <h5>Pain Points</h5>
+          <ul>
+            <li>Complex explanations</li>
+            <li>Poor information structure</li>
+          </ul>
+        </div>
+        <div class="persona-col">
+          <h5>Needs</h5>
+          <ul>
+            <li>Clear messaging</li>
+            <li>Easy-to-navigate layout</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 RESEARCH -->
+  <section class="fade-up">
+    <div class="section-label">06</div>
+    <div class="section-title">Research &amp; Insights</div>
+    <ul class="research-list">
+      <li class="card">
+        <span class="research-num">01</span>
+        <span>Investors <strong>scan, not read</strong> — content hierarchy and visual flow must guide the eye naturally to key information within the first few seconds of landing.</span>
+      </li>
+      <li class="card">
+        <span class="research-num">02</span>
+        <span><strong>Minimal UI improves clarity</strong> — reducing visual noise allows the core messaging to surface and resonate with busy, high-context decision-makers.</span>
+      </li>
+      <li class="card">
+        <span class="research-num">03</span>
+        <span>Mobile usage among investors is growing rapidly — ensuring <strong>mobile-first readability</strong> is no longer optional for any investor-facing product or page.</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 07 WIREFRAMING — with image -->
+  <section class="fade-up">
+    <div class="section-label">07</div>
+    <div class="section-title">Wireframing</div>
+    <div class="img-block" style="max-width:700px; margin:0 auto 16px;">
+      <img src="./Growlen/Growlen Wireframe.jpeg" alt="Wireframe Placeholder" height="100px" width="100px"/>
+    </div>
+    <p class="img-caption">Fig. 2 — Low-fidelity wireframe exploring layout structure and information hierarchy</p>
+  </section>
+
+  <!-- 08 VISUAL DESIGN -->
+  <section class="fade-up">
+    <div class="section-label">08</div>
+    <div class="section-title">Visual Design</div>
+    <div class="vd-grid">
+      <div class="card color-card">
+        <div class="vd-sub">Color Palette</div>
+        <div class="color-swatch"><div class="swatch" style="background:#3B3A38;"></div><div><div class="swatch-name">Charcoal</div><div class="swatch-hex">#3B3A38</div></div></div>
+        <div class="color-swatch"><div class="swatch" style="background:#FFFFFF; border:1px solid #444;"></div><div><div class="swatch-name">White</div><div class="swatch-hex">#FFFFFF</div></div></div>
+        <div class="color-swatch"><div class="swatch" style="background:#D7FF3A;"></div><div><div class="swatch-name">Lime</div><div class="swatch-hex">#D7FF3A</div></div></div>
+        <div class="color-swatch"><div class="swatch" style="background:#0D4326;"></div><div><div class="swatch-name">Forest</div><div class="swatch-hex">#0D4326</div></div></div>
+        <div class="color-swatch"><div class="swatch" style="background:#F3EADB; border:1px solid #444;"></div><div><div class="swatch-name">Cream</div><div class="swatch-hex">#F3EADB</div></div></div>
+      </div>
+      <div class="card typo-card">
+        <div class="vd-sub">Typography</div>
+        <div class="typo-big">Poppins</div>
+        <div class="typo-meta">Headings — Poppins SemiBold 700 &nbsp;·&nbsp; Navigation — Red Hat Display</div>
+        <div class="typo-medium">Poppins Medium</div>
+        <div class="typo-meta">Subheadings — Poppins Medium 500</div>
+        <div class="typo-body-s">The quick brown fox jumps over the lazy dog. Clean, legible body copy that communicates with precision at every size.</div>
+        <div class="typo-meta">Body — Inter Regular 400 &nbsp;·&nbsp; 18–20px &nbsp;·&nbsp; Line height 1.75</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 SCREENS BREAKDOWN — TEXT CARDS ONLY, NO IMAGES -->
+  <section class="fade-up">
+    <div class="section-label">09</div>
+    <div class="section-title">Screens Breakdown</div>
+    <!-- BIG FULL IMAGE SECTION -->
+<section class="fade-up full-image-section">
+  <div class="big-image-wrapper">
+    <img src="./Growlen/Landing page growlen.png" alt="Full Project View">
+    <p class="img-caption">Fig. 3 — Final design of the investor-focused landing page</p>
+  </div>
+</section>
+    <div class="card screen-text-card">
+      <div class="screen-tag">01 — Hero</div>
+      <h3>Hero Section</h3>
+      <div class="screen-rows">
+        <div class="screen-row-item"><h5>Purpose</h5><p>Immediate value communication — investors understand the full pitch in under 5 seconds without scrolling at all.</p></div>
+        <div class="screen-row-item"><h5>Design Decision</h5><p>Bold headline with single supporting sub-copy above the fold, paired with a high-contrast primary CTA button.</p></div>
+        <div class="screen-row-item"><h5>UX Impact</h5><p>Reduces bounce by anchoring attention immediately and communicating credibility at the very first glance.</p></div>
+      </div>
+    </div>
+
+    <div class="card screen-text-card">
+      <div class="screen-tag">02 — Problem</div>
+      <h3>Problem Section</h3>
+      <div class="screen-rows">
+        <div class="screen-row-item"><h5>Purpose</h5><p>Establish urgency and real-world context that makes the investor emotionally care about the solution being offered.</p></div>
+        <div class="screen-row-item"><h5>Design Decision</h5><p>Numbered pain-points with high contrast typography and icon support for fast, effortless scanning of key issues.</p></div>
+        <div class="screen-row-item"><h5>UX Impact</h5><p>Investors feel the weight of the problem before the solution is revealed — building emotional investment early.</p></div>
+      </div>
+    </div>
+
+    <div class="card screen-text-card">
+      <div class="screen-tag">03 — Approach</div>
+      <h3>Approach Section</h3>
+      <div class="screen-rows">
+        <div class="screen-row-item"><h5>Purpose</h5><p>Present the company's solution framework in a logical, step-by-step narrative that builds investor understanding.</p></div>
+        <div class="screen-row-item"><h5>Design Decision</h5><p>Visual step-by-step flow with numbered stages, keeping the layout clean and very easy to follow linearly.</p></div>
+        <div class="screen-row-item"><h5>UX Impact</h5><p>Demonstrates methodology and strategic depth — building investor confidence and long-term credibility.</p></div>
+      </div>
+    </div>
+
+    <div class="card screen-text-card">
+      <div class="screen-tag">04 — Features</div>
+      <h3>Features Section</h3>
+      <div class="screen-rows">
+        <div class="screen-row-item"><h5>Purpose</h5><p>Showcase product capabilities in a digestible way for non-technical investor and stakeholder audiences.</p></div>
+        <div class="screen-row-item"><h5>Design Decision</h5><p>Icon-led cards with concise copy — prioritising scannability over exhaustive feature descriptions and details.</p></div>
+        <div class="screen-row-item"><h5>UX Impact</h5><p>Investors identify value propositions quickly without needing any deep technical background knowledge at all.</p></div>
+      </div>
+    </div>
+
+    <div class="card screen-text-card">
+      <div class="screen-tag">05 — Partners</div>
+      <h3>Partners Section</h3>
+      <div class="screen-rows">
+        <div class="screen-row-item"><h5>Purpose</h5><p>Build credibility through association with known brands, institutions, or established industry validators.</p></div>
+        <div class="screen-row-item"><h5>Design Decision</h5><p>Logo grid with minimal styling — letting partner brands speak for themselves without surrounding visual noise.</p></div>
+        <div class="screen-row-item"><h5>UX Impact</h5><p>Signals legitimacy and reduces investor hesitation through recognisable third-party social proof elements.</p></div>
+      </div>
+    </div>
+
+    <div class="card screen-text-card">
+      <div class="screen-tag">06 — Contact</div>
+      <h3>Contact Section</h3>
+      <div class="screen-rows">
+        <div class="screen-row-item"><h5>Purpose</h5><p>Drive investor action — converting passive interest into a concrete, low-friction next step forward.</p></div>
+        <div class="screen-row-item"><h5>Design Decision</h5><p>Single primary CTA with a minimal form asking only for what's absolutely necessary to begin the conversation.</p></div>
+        <div class="screen-row-item"><h5>UX Impact</h5><p>Reduces drop-off at the critical conversion stage by removing all unnecessary barriers to engagement.</p></div>
+      </div>
+    </div>
+  </section>
+  <!-- 10 UX PRINCIPLES -->
+  <section class="fade-up">
+    <div class="section-label">10</div>
+    <div class="section-title">UX Principles Applied</div>
+    <div class="principles-grid">
+      <div class="card principle-card">
+        <span class="principle-icon">📐</span>
+        <h4>Hierarchy</h4>
+        <p>Clear visual hierarchy ensures investors absorb the most critical content first, without any cognitive effort.</p>
+      </div>
+      <div class="card principle-card">
+        <span class="principle-icon">🔁</span>
+        <h4>Consistency</h4>
+        <p>Consistent patterns across sections reduce cognitive load and build visual familiarity throughout the page.</p>
+      </div>
+      <div class="card principle-card">
+        <span class="principle-icon">💎</span>
+        <h4>Clarity</h4>
+        <p>Every element earns its place — no decoration without a clear, intentional communication purpose behind it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 DESIGN CHALLENGES -->
+  <section class="fade-up">
+    <div class="section-label">11</div>
+    <div class="section-title">Design Challenges &amp; Solutions</div>
+    <div class="challenge-list">
+      <div class="card challenge-item">
+        <div class="challenge-num">01</div>
+        <div class="challenge-body">
+          <h4>Balancing Information Density vs. Visual Clarity</h4>
+          <p>Investors need enough data to evaluate the opportunity, but too much creates overwhelm. Solution: progressive disclosure — lead with headlines, expand on demand.</p>
+        </div>
+      </div>
+      <div class="card challenge-item">
+        <div class="challenge-num">02</div>
+        <div class="challenge-body">
+          <h4>Defining the Call-to-Action Hierarchy</h4>
+          <p>Multiple CTAs competed for attention simultaneously. Solution: one primary CTA per section, with all secondary actions visually de-emphasised using lower contrast and reduced weight.</p>
+        </div>
+      </div>
+      <div class="card challenge-item">
+        <div class="challenge-num">03</div>
+        <div class="challenge-body">
+          <h4>Communicating Trust in the First Viewport</h4>
+          <p>Without a recognised brand, trust had to be established through design quality alone. Solution: refined typography, colour discipline, and social proof placed prominently above the fold.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 VISUAL OUTCOME -->
+  <section class="fade-up">
+    <div class="section-label">12</div>
+    <div class="section-title">Visual Outcome</div>
+    <div class="card outcome-card">
+      <div class="outcome-item"><div class="outcome-tick">✓</div><p>Clean, investor-focused landing page with strong visual hierarchy and clear messaging throughout every section</p></div>
+      <div class="outcome-item"><div class="outcome-tick">✓</div><p>Consistent design system applied across all sections and device breakpoints without any visual deviation</p></div>
+      <div class="outcome-item"><div class="outcome-tick">✓</div><p>Mobile-first layout verified across multiple device sizes and orientations with zero layout breaks</p></div>
+      <div class="outcome-item"><div class="outcome-tick">✓</div><p>High readability and accessible contrast ratios maintained throughout the entire page experience</p></div>
+    </div>
+  </section>
+
+  <!-- 13 FUTURE SCOPE -->
+  <section class="fade-up">
+    <div class="section-label">13</div>
+    <div class="section-title">Future Scope</div>
+    <div class="cards-grid">
+      <div class="card grid-card">
+        <h4>Phase 2 Features</h4>
+        <ul>
+          <li>Interactive ROI calculator for investors</li>
+          <li>Investor dashboard with real-time metrics</li>
+          <li>Multilingual support for global reach</li>
+        </ul>
+      </div>
+      <div class="card grid-card">
+        <h4>Growth Opportunities</h4>
+        <ul>
+          <li>A/B testing on hero messaging variants</li>
+          <li>Personalised pages per investor type</li>
+          <li>Analytics-driven copy optimisation cycles</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 KEY LEARNINGS -->
+  <section class="fade-up">
+    <div class="section-label">14</div>
+    <div class="section-title">Key Learnings</div>
+    <div class="cards-grid">
+      <div class="card grid-card">
+        <h4>Design Thinking</h4>
+        <p>Leading with empathy — truly understanding the investor's mental model — shaped every decision from layout structure to copy tone and colour choices throughout the entire project.</p>
+      </div>
+      <div class="card grid-card">
+        <h4>Stakeholder Alignment</h4>
+        <p>Early alignment on content goals prevented major revisions later and kept the design consistently focused on measurable business outcomes from the very beginning to the very end.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 CONCLUSION -->
+  <section class="fade-up">
+    <div class="section-label">15</div>
+    <div class="section-title">Conclusion</div>
+    <div class="card conclusion-card">
+      <blockquote>"Strong UX + Clean UI = <span>Clear Communication</span>"</blockquote>
+      <p>This project demonstrated that the most effective investor landing pages strip away noise and lead with conviction. Every pixel should serve a purpose — and every word should earn its place. The result was a page that communicates trust, clarity, and potential from the very first scroll.</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>&copy;Shabnam Silawat 2026 &nbsp;·&nbsp; Investor-Focused Agri-Tech Landing Page Case Study </p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
